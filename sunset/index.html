@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
 <title>Sunset</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,12 +15,12 @@
    PICTURE: el logo de sol naciente y las barras de progreso como luz que sube
    COLOUR and TYPE: blanco, naranja amanecer, verde para registrar; Figtree
    LAYOUT: una columna móvil, macros en dos columnas, hojas que suben desde abajo */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#ffffff,#17130f);--card:light-dark(#ffffff,#211b16);--ink:light-dark(#2b2420,#f3ebe3);
 --mute:light-dark(#8a7d72,#a89a8d);--line:light-dark(#ece6df,#352c25);--soft:light-dark(#f7f3ef,#2a221c);
 --sun:#f0883e;--sun2:#e8576b;--go:#23a660;--go-d:#1b8a4f;--bad:#d9534f;
 --kcal:#ef6f4f;--prot:#e8576b;--carb:#f0a63e;--fat:#b98bd9;--fib:#5cb87a;--water:#3d9be0;--steps:#e0783d}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -138,7 +140,7 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
     <input type="date" id="pick">
   </label>
-  <a class="swap" href="../" aria-label="Ir a Sunrise, rutas y GPS"><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b3d" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Sunrise</a>
+  <a class="swap" id="toRise" href="../sunrise/" aria-label="Ir a Sunrise, rutas y GPS"><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b3d" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Sunrise</a>
   <div class="brand">sunset
     <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8576b"/><stop offset="1" stop-color="#f7b24a"/></linearGradient></defs>
       <g stroke="#f0883e" stroke-width="2.4" stroke-linecap="round"><path d="M24 8v5M10.5 14.5l3.4 3.4M37.5 14.5l-3.4 3.4M5 28h5M38 28h5"/></g>
@@ -471,6 +473,7 @@ $('imBtn').onclick=()=>{let p;try{p=JSON.parse($('imTx').value)}catch(e){toast('
   if(!armed){armed=true;$('imBtn').textContent='Pulsa otra vez para sustituir tus datos';return}
   S=norm(p);save();armed=false;$('imTx').value='';closeSheets();cur=todayKey();render();toast('Datos importados')};
 
+{const seg=location.pathname.split('/').filter(Boolean);const root=location.hostname.endsWith('github.io')&&seg.length&&!/\.html$/.test(seg[0])?'/'+seg[0]+'/':'/';$('toRise').href=root+'sunrise/'}
 render();
 if(!storageOk)toast('Este navegador no deja guardar datos');
 let lastDay=todayKey();
