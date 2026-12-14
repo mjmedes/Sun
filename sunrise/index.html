@@ -201,6 +201,7 @@ body.active #sheet{padding:10px 12px 10px;border-radius:18px 18px 0 0}
 
 <div class="pane" id="pSet">
   <h2>Ajustes</h2>
+  <div class="card"><b id="verTxt"></b><span class="mut" id="verSub" style="display:block"></span></div>
   <h3>Tú y tu bici</h3>
   <div class="row" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
     <label class="f">Peso (kg)<input type="text" inputmode="decimal" id="sW"></label>
@@ -261,6 +262,8 @@ body:has(#sheet.full) #ctl,body:has(#sheet.full) #toSun,body:has(#sheet.full) #l
 <script src="https://cdn.jsdelivr.net/npm/leaflet-rotate@0.2.8/dist/leaflet-rotate.js"></script>
 <script>
 {
+/* ---------- versión ---------- */
+const APP_V='1.9',APP_D='14 dic 2026';
 /* ---------- utilidades ---------- */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -796,7 +799,7 @@ $('gpxRoute').onchange=async e=>{const fs=[...e.target.files];e.target.value='';
 
 /* ---------- ajustes ---------- */
 function renderMaps(){const hid=new Set(S.mapsHidden||[]);$('mapList').innerHTML=Object.entries(allBases()).map(([k,b])=>`<div class="item rt" data-k="${esc(k)}"><label class="chk" style="flex:1 1 100%"><input type="checkbox" data-a="vis" ${!hid.has(k)?'checked':''} ${b.fixed?'disabled':''}><span><b>${esc(b.n)}</b><span class="mut">${b.fixed?'Siempre disponible':b.custom?'Añadido por ti':k==='voyager'?'Necesita una clave gratuita de CARTO':''}</span></span></label>${b.custom?'<div class="row"><button class="btn sm" data-a="ed">Editar</button><button class="btn sm red" data-a="rm">Borrar</button></div>':''}</div>`).join('')}
-function renderSet(){renderMaps();$('sW').value=S.weight??'';$('sA').value=S.age??'';$('sB').value=S.bike??'';$('sCrr').value=String(S.crr);$('sCda').value=String(S.cda);$('sApB').checked=S.apBike;$('sApW').checked=S.apWalk;$('sAcc').value=String(S.acc);$('sSun').checked=S.sunset;
+function renderSet(){renderMaps();$('verTxt').textContent=`Sunrise · versión ${APP_V}`;$('verSub').textContent='Publicada el '+APP_D;$('sW').value=S.weight??'';$('sA').value=S.age??'';$('sB').value=S.bike??'';$('sCrr').value=String(S.crr);$('sCda').value=String(S.cda);$('sApB').checked=S.apBike;$('sApW').checked=S.apWalk;$('sAcc').value=String(S.acc);$('sSun').checked=S.sunset;
   $('homeTxt').textContent=S.home?`Guardada en ${nf(S.home[0],5)}, ${nf(S.home[1],5)}`:'Sin definir. Sirve como punto de salida para las rutas automáticas.';
   let has=false;try{has=!!localStorage.getItem('sunset.v1')}catch(e){}$('sunTxt').textContent=(has?'Sunset tiene datos en esta dirección. ':'Sunset aún no tiene datos en esta dirección: se crearán al guardar la primera salida. ')+'Cada salida se apunta en Entrenamiento (Bici o Andar) del día en que la hiciste, con distancia, tiempo, desnivel y calorías gastadas. Si importas una copia .json en Sunset, sustituye lo que haya, incluidas estas salidas: vuelve a enviarlas desde Historial.';
   if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(x=>{$('stoTxt').textContent=`${DB.acts.length} actividades y ${DB.routes.length} rutas · ${nf((x.usage||0)/1048576)} MB usados`}).catch(()=>{});
