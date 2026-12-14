@@ -189,6 +189,7 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
 </div>
 
 <button class="foot" id="openSet">Copia de datos (JSON)</button>
+<p class="note" style="text-align:center;margin:0">Sunset · versión <span id="sv"></span></p>
 </div>
 
 <div class="sheet" id="shGoals"><div class="panel">
@@ -474,6 +475,7 @@ $('imBtn').onclick=()=>{let p;try{p=JSON.parse($('imTx').value)}catch(e){toast('
   S=norm(p);save();armed=false;$('imTx').value='';closeSheets();cur=todayKey();render();toast('Datos importados')};
 
 {const seg=location.pathname.split('/').filter(Boolean);const root=location.hostname.endsWith('github.io')&&seg.length&&!/\.html$/.test(seg[0])?'/'+seg[0]+'/':'/';$('toRise').href=root+'sunrise/'}
+const APP_V='1.3',APP_D='14 dic 2026';$('sv').textContent=APP_V+' ('+APP_D+')';
 render();
 if(!storageOk)toast('Este navegador no deja guardar datos');
 let lastDay=todayKey();
